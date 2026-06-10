@@ -1,0 +1,6 @@
+flask[async]==3.0.3
+websockets==12.0
+pymongo==4.6.1
+ocpp==0.24.0
+gunicorn==21.2.0
+gevent==24.2.1
