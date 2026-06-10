@@ -19,3 +19,19 @@ def get_messages():
     for m in msgs:
         m["_id"] = str(m["_id"])
     return jsonify(msgs), 200
+
+@api.route('/remote_start', methods=['POST'])
+def remote_start():
+    data = request.json
+    cp_id = data.get('charge_point_id')
+    if cp_id not in charge_points:
+        return jsonify({"error": "Charge point not found"}), 404
+    return jsonify({"status": "remote start command sent"}), 202
+
+@api.route('/remote_stop', methods=['POST'])
+def remote_stop():
+    data = request.json
+    cp_id = data.get('charge_point_id')
+    if cp_id not in charge_points:
+        return jsonify({"error": "Charge point not found"}), 404
+    return jsonify({"status": "remote stop command sent"}), 202
